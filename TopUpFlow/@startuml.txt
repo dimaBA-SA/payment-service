@@ -1,0 +1,130 @@
+@startuml
+autonumber
+actor Клиент
+participant "Individuals API" as B
+participant "Notification Service" as C
+participant "Person Service" as D
+participant "Payment Service" as E
+participant "Transaction Service" as F
+participant "Fake Provider" as G
+participant "Webhook Service" as H
+
+
+Клиент -> B: Запрос на пополнение счета
+B -> D: Получение данных о пользователе
+D --> B: Данные пользователя
+B -> F: Получение статуса и валюты кошелька
+F --> B: Возвращает данные
+B -> E: Get Получение доступных методов оплаты по стране и валюте
+E --> B: Возвращает методы оплаты
+B --> Клиент: Получает данные
+Клиент -> B: Данные с выбранным методом оплаты
+B -> F: Инициализация платежного запроса TopUp
+F --> B: Запрос инициализирован
+B -> C: Запрос на генерацию OTP
+C -> C: OTP сгенерирован и сохранен
+C --> Клиент: Отправляет e-mail с OTP
+B --> Клиент: Данные с условиями платежа
+Клиент -> B: Запрос на подтверждение платежа (OTP)
+B -> C: Верификация OTP
+C --> B: OTP подтвержден
+B -> F: Создание подтверждения платежного запроса TopUp
+F --> B: Создано
+B -> E: Запрос на создание транзакции
+E --> B: Создан
+E -> G: Cоздать транзакцию пополнения
+G -> G: Обработка транзакции
+G -> H: Отправить результат обработки транзакции
+H --> E: Результат обработки подтверждена
+E --> B: Транзакция подтверждена
+B -> F: Запрос на изменение статуса транзакции Confirm
+F --> B: Ответ статус изменен
+B --> Клиент: Подтверждение пополнения счета
+@enduml
+
+//www.plantuml.com/plantuml/png/dLNBJjjC5DxxAOvO_VyYBy2YeeGai6aZbQfh4ungaTYHuo1r5qBfHI2GKALMNT3B4vYG52jDmYkSUQD-HnwCnqogjWk4cVakvtnpPbZhnMuKzpjjn-t7OT3lx7YHuxRYC2B-p3yvvGdFrT3f0kMt_AuRnBIo5Upw1_vktsttw75pQuNS7gsRa2TXxE_vBJVsmu2UUT61t_84HrKJr_IYNWcnKKAuhpfU41kGcWdPZjoWXwBBNdKJLdVtFMf68Kht8W5GmmIyy7PUXk6-eR7fE4un2QeyelLLue-SyAqQy48T4iyv8RxbXVm0EXUe44WTghSyKKDEd7LXRe3vHJ3gI3OqYiSGcqFzH1qJBqHA8ATyWzyZJi2VG7RYR515st-uOu1kXwlppB9kjKHXGq5YyL2AJqcO09rXxOHuYiRU0IsoKrHVpvqlU06ZaHg0_XuKT5TeW2UPQssL6bviRrOo4sVKhLkUYGgGOsc094UqcsILe3aIl1XAicQjyAlzlhHS6s95PTG9dZ7bHbAMpemvi1o4ZC88NrTgaA_EpEvcPWtv2NsITDGRg2VYWJOI-KkTqnqQjZy0Ml0r0i5-FdwSq7ROVTwLCx8DP_f0EfKjoP3dMGLLwq1VIwUeVQ1hEQEdsqsdgWduHiC5K44LfjY3rB5E0XWGBNbVeZ5nJK34o4fIv5Kwhj-6W7ZOZwcKkamnziKTaI7mr8mj-OihF0Pd90s1DywdrfIZ_r3P__VPNUW0NWCxpKzEfoLkMLns_ViX-2RpAnEdJUtuVvmAKtwXhwaj1f3DElBB9_fJwOvJfsRJnIeM6wjKlLi3zzGYeCui3oQUh8RcywM-HLUeQoYXMgl8y9kbGKepqm5KRzIHl67POqSmCrLJk-ecLNGuN_z0Ozav9OMClZy8u7mfJG-4TKBb-iu4Pd_9xIbHDGps_AXJc8LBRJiq-2NzfK-a_P9OJxJuBt3D2tRxdVOl
+
+
+
+@startuml
+autonumber
+actor Клиент
+participant "Individuals API" as B
+participant "Notification Service" as C
+participant "Person Service" as D
+participant "Payment Service" as E
+participant "Transaction Service" as F
+participant "Fake Provider" as G
+participant "Webhook Service" as H
+
+
+Клиент -> B: Запрос на пополнение счета
+B -> D: Получение данных о пользователе
+D --> B: Данные пользователя
+B -> F: Получение статуса и валюты кошелька
+F --> B: Возвращает данные
+B -> E: Get Получение доступных методов оплаты по стране и валюте
+E --> B: Возвращает методы оплаты
+B --> Клиент: Получает данные
+Клиент -> B: Данные с выбранным методом оплаты
+B -> F: Инициализация платежного запроса TopUp
+F --> B: Запрос инициализирован
+B -> C: Запрос на генерацию OTP
+C -> C: OTP сгенерирован и сохранен
+C --> Клиент: Отправляет e-mail с OTP
+B --> Клиент: Данные с условиями платежа
+Клиент -> B: Запрос на подтверждение платежа (OTP)
+B -> C: Верификация OTP
+C --> B: OTP подтвержден
+B -> F: Создание подтверждения платежного запроса TopUp
+F --> B: Создано
+B -> E: Запрос на создание транзакции
+E --> B: Создан
+E -> G: Cоздать транзакцию пополнения
+G --> E: Транзакция создана
+G -> G: Обработка транзакции
+G -> H: Отправить результат обработки транзакции
+H --> B: Результат обработки транзакция подтверждена
+B -> F: Запрос на изменение статуса транзакции Confirm
+F --> B: Ответ статус изменен
+B --> Клиент: Подтверждение пополнения счета
+@enduml
+
+
+
+Клиент -> B: Запрос на пополнение счета
+B -> D: Получение данных о пользователе
+D --> B: Данные пользователя
+B -> F: Получение статуса и валюты кошелька
+F --> B: Возвращает данные по кошельку и тип кошелька
+B --> Клиент: Получает доступные кошельки
+Клиент -> B: Запрос на получение методов
+B -> E: Получение доступных методов оплаты по стране и валюте
+E --> B: Возвращает методы оплаты
+B --> Клиент: Получает данные о методах оплаты
+Клиент -> B: Данные с выбранным методом оплаты
+B -> E: Запрос на верификацию с доступным методом оплаты
+E --> B: Верифицирован
+B -> F: Инициализация платежного запроса TopUp
+F --> B: Запрос инициализирован
+B -> C: Запрос на генерацию OTP
+C -> C: OTP сгенерирован и сохранен
+C --> Клиент: Отправляет e-mail с OTP
+B --> Клиент: Данные с условиями платежа
+Клиент -> B: Запрос на подтверждение платежа (OTP) и данными карты
+B -> C: Верификация OTP
+C --> B: OTP подтвержден
+B -> F: Создание подтверждения платежного запроса TopUp
+F --> B: Создано
+B -> E: Запрос на создание транзакции
+E --> B: Создан
+E -> G: Cоздать транзакцию пополнения
+G --> E: Транзакция создана
+E --> B: Статус in progress
+B --> Клиент: Смена статуса платежного запроса
+G -> G: Обработка транзакции
+G -> H: Отправить результат обработки транзакции
+H --> F: Транзакция подтверждена, обновление баланса
+H --> C: Запрос на создание сообщения об исполненной транзакции
+C --> Клиент: Изменение статуса транзакции success
+@enduml

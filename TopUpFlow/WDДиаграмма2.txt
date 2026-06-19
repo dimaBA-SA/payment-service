@@ -1,0 +1,31 @@
+@startuml
+autonumber
+actor PaymentService as PS
+participant "Individuals API" as B
+participant "Fake Provider" as C
+participant "Transaction Service" as D
+participant "Webhook" as E
+participant "Notification Service" as F
+actor Клиент
+
+
+PS -> C: Создать транзакцию \nпо выводу средств
+alt successful case
+C --> PS: Транзакция создана
+else some kind of failure
+C --> PS: Запрос на создание транзакцим \nзавершился с ошибкой
+PS -> B: Отправляет ошибку при создании транзакции
+B -> D: Запрос на возврат средств на баланс, \nизменение статуса транзакции failed
+D --> B: Ответ изменение статуса на failed
+B -> Клиент: Смена статуса платежного запроса failed
+end
+C -> C: Обработка транзакции
+C -> E: Отправить результат обработки транзакции
+E -->C: Результат получен
+E -> D: Сообщение о статусе \nтранзакции
+D --> E: Сообщение получено
+alt successful case
+note right of C
+Переход к шагу 37 основного сценария
+end note
+@enduml

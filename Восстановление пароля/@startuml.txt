@@ -1,0 +1,33 @@
+@startuml
+autonumber
+actor Клиент
+
+participant "Individuals api" as B
+participant "Person Service" as C
+participant "Notification Service" as D
+participant "Keycloak" as E
+
+Клиент -> B: Ввод e-mail и запрос востановление пароля 
+B -> C: Пользователь существует
+C -> C: Создание токена для сброса пароля
+C --> B: Отправляет id пользователя и токен
+B -> D: Запрос на создание ссылки
+D --> Клиент: Отправляет ссылку пользователю
+Клиент -> B: Пользователь переходит по ссылке и вводит новый пароль
+B -> C: Проверка валидности токена
+C --> B: Валиден
+B -> D: Запрос на генерацию OTP
+D -> D: OTP сгенерирован и сохранен
+D --> Клиент: Отправляет OTP на email
+Клиент -> B: Пользователь вводит OTP
+B -> D: Запрос на проверку валидности OTP
+D --> B: Валиден
+B -> E: Запрос на обновление данных учетной записи
+E --> B: Данные обновлены
+B -> C: Инвалидизация токена
+C --> B: Ok 200
+B -> D: Запрос на уведомление о смене пароля
+D --> Клиент: Сообщение пользователю "Ваш пароль изменен"
+
+
+//www.plantuml.com/plantuml/png/bLJBQjjG4DthAmRl0w7BBahmOr4AJQ3z0TLMuH8_Z2q7kgiZt3Oan10ABLsqz0yKrQ9ANSk_CFD7dNETH5UfR5eBO-lgp9apvzohWt7eZy99h-lvat3Gd_HU1IFFRuU34V4NNdB6AQ_arFE62ZDjC_Jx8TMUzZlcn7GcVdTC_j3Ko1zJlGmv2aRZGPzU1ACJqmuieb56F1-4vhLf-w5vW6kMSS-2D-tkm3-sprgUv-gYlITKVqnynGddlA1Wh-URBd56_9DZNijRpcLAdE17JdLffRY4boW72V6QOw1uANFowY1iAE4tktAXB837MfhYdfGbaZDEBLiY4QTgJkEkwZldMh6mRK2kc9n_sLunwJfwo9IlDx8uBdK7pUquNxKGscDEy0HDo7I0hb8rnxn5gyqGJQNvv5e02J9zA72grpaljJBpckXVYhrQYbCbqJPHbvKvRR4L9AasIMM663dJ2l2w-bARQi99WR1PwkCRrySB9qIxb81Q2M92IwjfWL8ROLRAo8dWwXwwsrB-0O1j4SixrNL9Xo-Fu2KAy1-k5w1iema9O20a8ZCKymgOVmy1p5P1W2t_VsuxBe9drtXhrqE9gZsq4--ohbN9dVFrt-TnipbNSYupaaZUOrYBkhazqwfwofdNkk_tyQu2vILEB1RRuJEl7FKPs6nYyorxuF2O7ktlxpfE4OnHhfn_koDWt-eAxiilcCfqyTQ0R3ah6BQSAQh1NFbGskzaHx7jyArvf1S-1q6_es_sFm00
